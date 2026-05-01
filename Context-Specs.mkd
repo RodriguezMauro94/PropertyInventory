@@ -1,0 +1,261 @@
+# 📦 PropertyInventory — Especificación funcional + UI (Flutter / Material 3)
+
+## 🧾 Descripción general
+
+**PropertyInventory** es una app mobile para gestionar inventario de una propiedad (ej: Airbnb), enfocada en:
+
+- Assets reutilizables (sábanas, toallas, etc.)
+- Consumibles (café, aceite, etc.)
+
+Permite:
+- controlar estado operativo (status)
+- evaluar condición física (condition)
+- gestionar ubicación
+- detectar problemas (missing / bad)
+- realizar acciones rápidas sin fricción
+
+---
+
+# 🧠 Modelo conceptual
+
+## 🔹 Tipos de items
+
+### 1. Asset (reutilizable)
+
+Ej:
+- Sábanas
+- Toallas
+
+Propiedades:
+- status
+- condition
+- location
+
+---
+
+### 2. Consumable
+
+Ej:
+- Café
+- Aceite
+
+Propiedades:
+- quantity
+- minThreshold
+
+---
+
+# 🔄 Estados
+
+## 🔹 AssetStatus
+
+- AVAILABLE
+- IN_USE
+- CLEAN
+- DIRTY
+- MISSING
+
+---
+
+## 🔹 AssetCondition
+
+- EXCELLENT
+- GOOD
+- FAIR
+- BAD
+
+---
+
+## ⚠️ Importante
+
+- Status cambia frecuentemente
+- Condition cambia ocasionalmente
+- No mezclar conceptos
+
+---
+
+# 📱 Pantallas
+
+## 🏠 Inventory List
+
+- AppBar con título, búsqueda y filtros
+- Lista de cards
+
+### Card
+
+```
+Sábana blanca 1        ✏️
+Casa Mauá
+
+[CLEAN]   [GOOD]
+```
+
+### Interacciones
+
+- Tap card → detalle
+- Tap ✏️ → menú acciones
+
+---
+
+## ⚡ Acciones (Trailing Menu)
+
+- Modificar status
+- Modificar condición
+- Modificar ubicación
+- Marcar como missing
+
+---
+
+## 📄 Detalle
+
+```
+Sábana blanca 1
+
+Status: CLEAN >
+Condition: GOOD >
+Ubicación: Casa Mauá >
+
+Notas
+
+[Marcar como MISSING]
+```
+
+### Interacciones
+
+- Tap en fila → abre bottom sheet
+- Botón MISSING → acción directa
+
+---
+
+## ⬇️ Bottom Sheets
+
+### Cambiar STATUS
+
+- AVAILABLE
+- IN USE
+- CLEAN
+- DIRTY
+- MISSING
+
+---
+
+### Cambiar CONDITION
+
+- EXCELLENT
+- GOOD
+- FAIR
+- BAD
+
+---
+
+### Cambiar UBICACIÓN
+
+- Casa Mauá
+- Depósito
+- Lavandería
+
+---
+
+## ➕ Crear / Editar Item
+
+- Tipo: Asset / Consumable
+- Nombre
+- Ubicación
+- Status
+- Condition
+- Notas
+
+Botón:
+- Guardar
+
+---
+
+# 🎨 Estilo visual (Material 3)
+
+## Colores
+
+### Status
+
+- CLEAN / AVAILABLE → verde
+- IN_USE → azul
+- DIRTY → naranja
+- MISSING → rojo
+
+### Condition
+
+- EXCELLENT → verde claro
+- GOOD → gris
+- FAIR → amarillo
+- BAD → rojo suave
+
+---
+
+## Componentes
+
+- Card
+- Chip
+- Bottom Sheet
+- ListTile
+- Radio buttons
+
+---
+
+# 🚀 Flutter Implementation
+
+## Widgets clave
+
+- ListView.builder
+- Card
+- ListTile
+- Chip
+- showModalBottomSheet
+- RadioListTile
+
+---
+
+## Ejemplo Bottom Sheet
+
+```dart
+showModalBottomSheet(
+  context: context,
+  builder: (context) {
+    return StatusSelector(
+      currentStatus: status,
+      onSelected: (newStatus) {
+        updateStatus(newStatus);
+        Navigator.pop(context);
+      },
+    );
+  },
+);
+```
+
+---
+
+## Ejemplo Card
+
+```dart
+Card(
+  child: ListTile(
+    title: Text("Sábana blanca 1"),
+    subtitle: Text("Casa Mauá"),
+    trailing: IconButton(
+      icon: Icon(Icons.edit),
+      onPressed: () {
+        // abrir menú
+      },
+    ),
+  ),
+);
+```
+
+---
+
+# 🧠 TL;DR
+
+- Inventario con assets + consumables
+- Assets tienen status + condition
+- Lista → navegación + acciones rápidas
+- Detalle → edición completa
+- Cambios → bottom sheets
+- UI Material 3 con chips y colores
